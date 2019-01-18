@@ -1,4 +1,4 @@
-This is the transpiler which converts c-- source files into brainfuck code.
+This is the transpiler which converts C-- source files into brainfuck code.
 -----------
 ### structure
 ---------
