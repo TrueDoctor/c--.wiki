@@ -7,4 +7,6 @@ The aim of this project is to develop an easy way to write brainfuck code by tra
 
 ## [Transpeter](https://github.com/TrueDoctor/c--/wiki/Transpeter)
 
-## [C-- language documentation](https://github.com/TrueDoctor/c--/wiki/language_reference)
+## [C-- language documentation](https://github.com/TrueDoctor/c--/wiki/Cmm)
+
+[indepth development doc](https://github.com/TrueDoctor/c--/wiki/language_reference)
