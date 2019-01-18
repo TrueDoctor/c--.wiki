@@ -38,7 +38,7 @@ C-- Ideen
 
 * literal (int, bool, char)
 
-* operator (+ - * / % )
+* operator (\+ \- \* / % )
 
 * comment
 
@@ -78,11 +78,11 @@ C-- Ideen
 
 ## Operators
 
-* +
+* \+
 
-* -
+* \-
 
-* *
+* \*
 
 * /
 
@@ -98,17 +98,17 @@ C-- Ideen
 
 * (~)
 
-* ==
+* \=\=
 
-* !=
+* !\=
 
-* >
+* \>
 
-* <
+* \<
 
-* >=
+* >\=
 
-* <=
+* <\=
 
 * and 
 
@@ -118,7 +118,7 @@ C-- Ideen
 
 ## Comments
 
-* #
+* \#
 
 ## Parser
 
@@ -150,7 +150,7 @@ C-- Ideen
 
     * void
 
-    * x =
+    * x \=
 
     * expression
 
@@ -204,17 +204,17 @@ C-- Ideen
 
 <statement> ::= 'return' <exp> ';’
 
-	| ‘inline’ <bf-code> ‘;’
+              | 'inline' <bf-code> ‘;’
 
-| <function-call> ‘;’
+              | <function-call> ‘;’
 
-| <id> ’=’ <exp> ‘;’
+              | <id> ’=’ <exp> ‘;’
 
-| <block>
+              | <block>
 
-| ‘if’ ‘(‘ <exp> ‘)’ <statement> [ ‘else’ <statement> ]
+              | ‘if’ ‘(‘ <exp> ‘)’ <statement> [ ‘else’ <statement> ]
 
-| <loop> ’(‘ <exp> ‘)’ <statement>  # or [ <exp> ] ’;’ instead of <exp> ‘;’
+              | <loop> ’(‘ <exp> ‘)’ <statement>  # or [ <exp> ] ’;’ instead of <exp> ‘;’
 
 <loop> ::= ’for’ | ‘while’
 
@@ -232,13 +232,13 @@ C-- Ideen
 
 <factor> ::= <function-call>
 
-| ‘(‘ <exp> ‘)’
+           | ‘(‘ <exp> ‘)’
 
-| <unary-op> <factor>
+           | <unary-op> <factor>
+ 
+           | <int>
 
-| <int>
-
-| <id>
+           | <id>
 
 <function-call> ::= <id> ‘(‘ [ <exp> { ‘,’ <exp> } ] ‘)’
 
