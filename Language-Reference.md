@@ -94,9 +94,9 @@ C-- Ideen
 
 * \>
 
-* \<
+* <
 
-* >\=
+* \>\=
 
 * <\=
 
@@ -180,59 +180,51 @@ C-- Ideen
 
 ## Grammar
 
-<type> ::= ‘int’  # add other types here
+    <type> ::= ‘int’  # add other types here
 
-<program> ::= { ( <function> | <block-item> ) }
+    <program> ::= { ( <function> | <block-item> ) }
 
-<function> ::= ( <type> | ‘void’ ) <id> '(' [ <type> <id> { ‘,’ <type> <id> } ] ')' <block>
+    <function> ::= ( <type> | ‘void’ ) <id> '(' [ <type> <id> { ‘,’ <type> <id> } ] ')' <block>
 
-<block> ::= ‘{‘ { <block-item> } ‘}’
+    <block> ::= ‘{‘ { <block-item> } ‘}’
 
-<block-item> ::= <statement> | <declaration>
+    <block-item> ::= <statement> | <declaration>
 
-<declaration> ::= <type> <id> [ ‘=’ <exp> ] ‘;’
+    <declaration> ::= <type> <id> [ ‘=’ <exp> ] ‘;’
 
-<statement> ::= 'return' <exp> ';’
+    <statement> ::= 'return' <exp> ';’
+                  | 'inline' <bf-code> ‘;’
+                  | <function-call> ‘;’
+                  | <id> <assign-op> <exp> ‘;’
+                  | <block>
+                  | ‘if’ ‘(‘ <exp> ‘)’ <statement> [ ‘else’ <statement> ]
+                  | <loop> ’(‘ <exp> ‘)’ <statement>
 
-              | 'inline' <bf-code> ‘;’
+    <assign-op> ::= ’=’ | ’+=’ | ’-=’ | ’*=’ | ’/=’ | ’%=’
 
-              | <function-call> ‘;’
+    <loop> ::= ’repeat’ | ‘while’
 
-              | <id> ’=’ <exp> ‘;’
+    <exp> ::= <logical-and-exp> { ‘or’ <logical-and-exp> }
 
-              | <block>
+    <logical-and-exp> ::= <equality-exp> { ‘and’ <equality-exp> }
 
-              | ‘if’ ‘(‘ <exp> ‘)’ <statement> [ ‘else’ <statement> ]
+    <equality-exp> ::= <relational-exp> { ("!=" | "==") <relational-exp> }
 
-              | <loop> ’(‘ <exp> ‘)’ <statement>  # or [ <exp> ] ’;’ instead of <exp> ‘;’
+    <relational-exp> ::= <additive-exp> { ("<" | ">" | "<=" | ">=") <additive-exp> }
 
-<loop> ::= ’for’ | ‘while’
+    <additive-exp> ::= <term> { ("+" | "-") <term> }
 
-<exp> ::= <logical-and-exp> { ‘or’ <logical-and-exp> }
+    <term> ::= <factor> { (‘*’ | ‘/’ | ‘%’) <factor> }
 
-<logical-and-exp> ::= <equality-exp> { ‘and’ <equality-exp> }
+    <factor> ::= <function-call>
+               | ‘(‘ <exp> ‘)’
+               | <unary-op> <factor>
+               | <int>
+               | <id>
 
-<equality-exp> ::= <relational-exp> { ("!=" | "==") <relational-exp> }
+    <function-call> ::= <id> ‘(‘ [ <exp> { ‘,’ <exp> } ] ‘)’
 
-<relational-exp> ::= <additive-exp> { ("<" | ">" | "<=" | ">=") <additive-exp> }
-
-<additive-exp> ::= <term> { ("+" | "-") <term> }
-
-<term> ::= <factor> { (‘*’ | ‘/’ | ‘%’) <factor> }
-
-<factor> ::= <function-call>
-
-           | ‘(‘ <exp> ‘)’
-
-           | <unary-op> <factor>
- 
-           | <int>
-
-           | <id>
-
-<function-call> ::= <id> ‘(‘ [ <exp> { ‘,’ <exp> } ] ‘)’
-
-<unary-op> ::= ‘not’ | ‘~’ | ‘-’ | ‘+’
+    <unary-op> ::= ‘not’ | ‘~’ | ‘-’ | ‘+’
 
 fail if:
 
@@ -246,13 +238,11 @@ fail if:
 
 * Stack Pointer (SP) zeigt auf die erste freie Zelle
 
-* Base Pointer (BP) zeigt auf den Anfang des aktuellen Scopes
-
 * Zellen rechts vom SP können immer benutzt werden (für neue Variablen und temporäre Daten für die Auswertung von Expressions)
 
-* bei Variablendeklaration wird eine neue Zelle reserviert (SP++) und der Name in einer var list gespeichert (Index ist Position im Stack, also Adresse der Zelle)
+* bei Variablendeklaration wird eine neue Zelle reserviert (SP++) und der Name in einer var map gespeichert (Index ist Position im Stack, also Adresse der Zelle)
 
-* wenn Variablen verwendet werden, wird in der var list von rechts nach links geschaut ob sie vorhanden ist
+* wenn Variablen verwendet werden, wird in der var map von rechts nach links geschaut ob sie vorhanden ist
 
-* beim Verlassen eines Scopes wird der SP auf den BP gesetzt und die lokalen Variablen (alle Elemente von var mit Index größer als BP) gelöscht, dann wird der vorherige BP wiederhergestellt (z. B. durch list von BP realisierbar)
+* beim Verlassen eines Scopes wird der SP auf den Anfangswert gesetzt und die lokalen Variablen gelöscht, dann wird die vorherige var map wiederhergestellt (durch ein Liste von var maps)
 
