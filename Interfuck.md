@@ -1,1 +1,1 @@
-Interfuck is the provided Brainfuck interpreter.
+Interfuck is the provided brainfuck interpreter written in C++.
