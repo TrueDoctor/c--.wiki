@@ -34,24 +34,22 @@ Variables can only be declared as int and optionally initialized with = (same sy
 ----------
 
 # Statements
-* blocks: { {<block-item>}* }
+* blocks: `{ {<block-item>}* }`
   
    like in C, block items can be statements or declarations, but the declarations don't need to be before the statements
-* if-else: if ( <exp> ) <statement1>
+* if-else: `if ( <exp> ) <statement1> {else <statement2>}?`
    
-           if ( <exp> ) <statement1> else <statement2>
+   if \<exp> is true (nonzero), \<statement1> is executed, else (if an else is present) \<statement2> is executed
+ * while: `while ( <exp> ) <statement>`
    
-   if <exp> is true (nonzero), <statement1> is executed, else (if an else is present) <statement2> is executed
- * while: while ( <exp> ) <statement>
+   like in C, \<statement> is repeated until \<exp> is false (zero)
+ * repeat: `repeat ( <exp> ) <statement>`
    
-   like in C, <statement> is repeated until <exp> is false (zero)
- * repeat: repeat ( <exp> ) <statement>
+   \<statement> is repeated \<exp> amount of times
+ * assignments: `<id> <assign-op> <exp> ;`
    
-   <statement> is repeated <exp> amount of times
- * assignments: <id> <assign-op> <exp> ;
-   
-   just like in C, but assignments are no expressions, <assign-op> can be =, +=, -=, *=, /= or %=
- * function calls: <id> ( <args> ) ;
+   just like in C, but assignments are no expressions, \<assign-op> can be =, +=, -=, *=, /= or %=
+ * function calls: `<id> ( <args> ) ;`
    
    return type must be void
 
