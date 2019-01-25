@@ -9,4 +9,4 @@ The aim of this project is to develop an easy way to write brainfuck code by tra
 
 ## [C-- language documentation](https://github.com/TrueDoctor/c--/wiki/Cmm)
 
-[indepth development doc](https://github.com/TrueDoctor/c--/wiki/language_reference)
+[indepth development doc](https://github.com/TrueDoctor/c--/wiki/Language-Reference)
