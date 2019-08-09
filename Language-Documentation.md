@@ -1,7 +1,7 @@
 C-- Documentation
 =======
 
-C-- is a language with syntax similar to C but but only a fractions of its features. It is compiled to brainfuck.
+C-- is a language with syntax similar to C but with only a fractions of its features. It is compiled to brainfuck.
 
 # Types
 There are two types in C--, `void` and `int`.
